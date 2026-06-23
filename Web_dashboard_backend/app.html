@@ -1,0 +1,406 @@
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AGMS Portal - Anti-Gravity Management System</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@400;500;600;700;800;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Animated Background Space Grid & Gravitational Distortions -->
+  <canvas id="background-canvas"></canvas>
+  <div class="hologram-overlay"></div>
+  <!-- Main App Container -->
+  <main id="app-container">
+    
+    <!-- ========================================== -->
+    <!-- VIEW 1: THE QUANTUM LOGIN PAGE             -->
+    <!-- ========================================== -->
+    <section id="view-login" class="view active">
+      <div class="login-wrapper">
+        <div class="login-card">
+          <div class="login-header">
+            <div class="logo-container">
+              <div class="logo-ring outer"></div>
+              <div class="logo-ring middle"></div>
+              <div class="logo-ring inner"></div>
+              <i data-lucide="orbit" class="logo-icon text-cyan"></i>
+            </div>
+            <h1>A.G.M.S. PORTAL</h1>
+            <p class="subtitle">Anti-Gravity Management & Control System</p>
+          </div>
+          <form id="login-form">
+            <div class="input-group">
+              <label for="officer-id">OFFICER ID</label>
+              <div class="input-wrapper">
+                <i data-lucide="shield" class="input-icon"></i>
+                <input type="text" id="officer-id" placeholder="e.g. AG-451" required autocomplete="off">
+                <span class="input-glow"></span>
+              </div>
+            </div>
+            <div class="input-group">
+              <label for="access-key">ACCESS KEY</label>
+              <div class="input-wrapper">
+                <i data-lucide="key-round" class="input-icon"></i>
+                <input type="password" id="access-key" placeholder="••••••••••••" required>
+                <span class="input-glow"></span>
+              </div>
+            </div>
+            <div class="login-footer">
+              <button type="submit" id="btn-login" class="btn btn-primary btn-glow">
+                <span class="btn-text">BYPASS GRAVITY LOCK</span>
+                <span class="btn-loader hidden">
+                  <span class="loader-dot"></span>
+                  <span class="loader-dot"></span>
+                  <span class="loader-dot"></span>
+                </span>
+              </button>
+            </div>
+          </form>
+          <div class="login-system-status">
+            <span class="status-indicator-dot pulsing-green"></span>
+            <span class="status-text">SECURE PORTAL ONLINE // REGION-04</span>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- ========================================== -->
+    <!-- VIEW 2: THE MAIN ANOMALY DASHBOARD         -->
+    <!-- ========================================== -->
+    <section id="view-dashboard" class="view">
+      <div class="dashboard-layout">
+        
+        <!-- SIDEBAR NAVIGATION -->
+        <aside class="sidebar">
+          <div class="sidebar-header">
+            <div class="logo-small">
+              <i data-lucide="orbit" class="text-cyan"></i>
+              <span>AGMS CONTROL</span>
+            </div>
+          </div>
+          <nav class="sidebar-nav">
+            <a href="#" class="nav-item active" data-nav="overview">
+              <i data-lucide="layout-dashboard"></i>
+              <span>Overview</span>
+            </a>
+            <a href="#" class="nav-item" data-nav="sectors" id="nav-sectors-btn">
+              <i data-lucide="map"></i>
+              <span>Sector Map</span>
+              <span class="badge badge-cyan">LIVE</span>
+            </a>
+            <a href="#" class="nav-item" data-nav="logs" id="nav-logs-btn">
+              <i data-lucide="terminal"></i>
+              <span>System Logs</span>
+            </a>
+            <a href="#" class="nav-item" data-nav="settings">
+              <i data-lucide="sliders"></i>
+              <span>Settings</span>
+            </a>
+          </nav>
+          <div class="sidebar-footer">
+            <div class="officer-profile">
+              <div class="avatar">
+                <i data-lucide="user"></i>
+              </div>
+              <div class="profile-info">
+                <span class="profile-name" id="display-officer-id">AG-451</span>
+                <span class="profile-role">Duty Officer</span>
+              </div>
+              <button id="btn-logout" title="Log Out" class="btn-logout">
+                <i data-lucide="log-out"></i>
+              </button>
+            </div>
+          </div>
+        </aside>
+        <!-- MAIN CONTENT AREA -->
+        <div class="main-content">
+          <!-- Main Content Header -->
+          <header class="content-header">
+            <div class="header-title">
+              <h2>LOCAL ANOMALY MATRIX</h2>
+              <p class="subtitle text-dimmed">Gravitational Defect Mitigation Dashboard</p>
+            </div>
+            <div class="header-actions">
+              <div class="time-module font-mono">
+                <span class="time-label">SYS_TIME:</span>
+                <span id="system-time">14:02:57</span>
+              </div>
+              <div class="signal-strength" title="Satelite connection nominal">
+                <i data-lucide="wifi" class="text-cyan"></i>
+                <span class="text-xs font-mono">98.4 Gb/s</span>
+              </div>
+            </div>
+          </header>
+          <!-- Top Metric Cards (KPIs) -->
+          <section class="metrics-grid">
+            <!-- Metric 1: Total Gravitational Anomalies -->
+            <div class="metric-card border-cyan">
+              <div class="metric-header">
+                <span class="metric-title">TOTAL ANOMALIES</span>
+                <div class="metric-icon-wrapper text-cyan bg-cyan-10">
+                  <i data-lucide="activity"></i>
+                </div>
+              </div>
+              <div class="metric-body">
+                <div class="metric-number text-cyan font-mono" id="metric-total">0</div>
+                <div class="metric-footer text-dimmed">Registered reports</div>
+              </div>
+              <div class="card-glow-cyan"></div>
+            </div>
+            <!-- Metric 2: Active Floating Events (Unsolved - Amber) -->
+            <div class="metric-card border-amber">
+              <div class="metric-header">
+                <span class="metric-title">ACTIVE FLOATING</span>
+                <div class="metric-icon-wrapper text-amber bg-amber-10">
+                  <i data-lucide="alert-triangle"></i>
+                </div>
+              </div>
+              <div class="metric-body">
+                <div class="metric-number text-amber font-mono pulsing-amber-text" id="metric-active">0</div>
+                <div class="metric-footer text-dimmed">Unsecured vectors</div>
+              </div>
+              <div class="card-glow-amber"></div>
+            </div>
+            <!-- Metric 3: Fields Stabilized (Solved - Green) -->
+            <div class="metric-card border-green">
+              <div class="metric-header">
+                <span class="metric-title">FIELDS STABILIZED</span>
+                <div class="metric-icon-wrapper text-green bg-green-10">
+                  <i data-lucide="check-circle2"></i>
+                </div>
+              </div>
+              <div class="metric-body">
+                <div class="metric-number text-green font-mono" id="metric-stabilized">0</div>
+                <div class="metric-footer text-dimmed">Gravity dampeners active</div>
+              </div>
+              <div class="card-glow-green"></div>
+            </div>
+            <!-- Metric 4: Atmospheric Pressure (Bonus - Sci-fi) -->
+            <div class="metric-card border-blue">
+              <div class="metric-header">
+                <span class="metric-title">BAROMETRIC PRESSURE</span>
+                <div class="metric-icon-wrapper text-blue bg-blue-10">
+                  <i data-lucide="gauge"></i>
+                </div>
+              </div>
+              <div class="metric-body">
+                <div class="metric-number text-blue font-mono" id="metric-pressure">98.2%</div>
+                <div class="metric-footer text-dimmed" id="metric-pressure-status">NOMINAL</div>
+              </div>
+              <div class="card-glow-blue"></div>
+            </div>
+          </section>
+          <!-- Search & Filter Controls -->
+          <section class="filters-panel">
+            <div class="search-box">
+              <i data-lucide="search" class="search-icon"></i>
+              <input type="text" id="search-input" placeholder="Search by ID, reporter, or coordinates...">
+              <button id="clear-search-btn" class="clear-search hidden"><i data-lucide="x"></i></button>
+            </div>
+            <div class="filter-actions">
+              <div class="select-wrapper">
+                <i data-lucide="map-pin" class="select-icon"></i>
+                <select id="filter-sector">
+                  <option value="all">ALL SECTORS</option>
+                  <option value="Sector 3">SECTOR 3</option>
+                  <option value="Sector 4">SECTOR 4</option>
+                  <option value="Sector 7">SECTOR 7</option>
+                  <option value="Sector 9">SECTOR 9</option>
+                  <option value="Sector 12">SECTOR 12</option>
+                </select>
+              </div>
+              <div class="select-wrapper">
+                <i data-lucide="shield-alert" class="select-icon"></i>
+                <select id="filter-status">
+                  <option value="all">ALL STATUSES</option>
+                  <option value="unsolved">UNSOLVED</option>
+                  <option value="solved">STABILIZED</option>
+                </select>
+              </div>
+            </div>
+          </section>
+          <!-- Complaints Data Table Container -->
+          <section class="table-container">
+            <table class="complaints-table">
+              <thead>
+                <tr>
+                  <th>ANOMALY ID</th>
+                  <th>REPORTER</th>
+                  <th>LOCATION</th>
+                  <th>GRAVITY LEVEL</th>
+                  <th>STATUS</th>
+                  <th>TIMESTAMP</th>
+                </tr>
+              </thead>
+              <tbody id="complaints-table-body">
+                <!-- Javascript will inject rows here -->
+              </tbody>
+            </table>
+            <!-- Empty state structure -->
+            <div id="table-empty-state" class="empty-state hidden">
+              <i data-lucide="circle-slash" class="empty-icon text-dimmed"></i>
+              <h3>No Anomalies Detected</h3>
+              <p>All fields nominal. No entries match your filters.</p>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+    <!-- ========================================== -->
+    <!-- VIEW 3: FULL-PAGE COMPLAINT DETAIL VIEW    -->
+    <!-- ========================================== -->
+    <section id="view-detail" class="view">
+      <div class="dashboard-layout">
+        
+        <!-- SIDEBAR NAVIGATION (Repeated for view continuity) -->
+        <aside class="sidebar">
+          <div class="sidebar-header">
+            <div class="logo-small">
+              <i data-lucide="orbit" class="text-cyan"></i>
+              <span>AGMS CONTROL</span>
+            </div>
+          </div>
+          <nav class="sidebar-nav">
+            <a href="#" class="nav-item active btn-back-nav">
+              <i data-lucide="arrow-left"></i>
+              <span>Back to Overview</span>
+            </a>
+          </nav>
+          <div class="sidebar-footer">
+            <div class="officer-profile">
+              <div class="avatar">
+                <i data-lucide="user"></i>
+              </div>
+              <div class="profile-info">
+                <span class="profile-name" id="detail-display-officer-id">AG-451</span>
+                <span class="profile-role">Duty Officer</span>
+              </div>
+            </div>
+          </div>
+        </aside>
+        <!-- MAIN DETAIL CONTENT -->
+        <div class="main-content">
+          <!-- Back navigation header -->
+          <header class="detail-header">
+            <button id="btn-back-dashboard" class="btn btn-secondary font-mono">
+              <i data-lucide="chevron-left"></i>
+              <span>BACK TO FLEET DASHBOARD</span>
+            </button>
+            <div class="detail-title-block">
+              <h2 id="detail-anomaly-id" class="font-mono text-cyan">AG-XXXX</h2>
+              <span id="detail-status-badge" class="status-badge unsolved">UNSOLVED</span>
+            </div>
+          </header>
+          <!-- Two-Column Layout -->
+          <div class="detail-grid">
+            
+            <!-- LEFT COLUMN: INCIDENT DATA -->
+            <div class="detail-column">
+              <div class="panel panel-glass">
+                <div class="panel-header">
+                  <i data-lucide="file-text" class="text-cyan"></i>
+                  <h3>INCIDENT REPORT</h3>
+                </div>
+                <div class="panel-body">
+                  <div class="metadata-grid">
+                    <div class="meta-item">
+                      <span class="meta-label">REPORTER</span>
+                      <span class="meta-val text-white" id="detail-reporter">Dr. Vance</span>
+                    </div>
+                    <div class="meta-item">
+                      <span class="meta-label">LOCATION</span>
+                      <span class="meta-val text-white" id="detail-location">Sector 4</span>
+                    </div>
+                    <div class="meta-item">
+                      <span class="meta-label">TIMESTAMP</span>
+                      <span class="meta-val text-white font-mono" id="detail-timestamp">2026-06-04 12:30</span>
+                    </div>
+                    <div class="meta-item">
+                      <span class="meta-label">SECTOR COORDINATES</span>
+                      <span class="meta-val text-white font-mono text-xs" id="detail-coordinates">LAT: 0° | LNG: 0° | ALT: 0m</span>
+                    </div>
+                  </div>
+                  <div class="incident-description-box">
+                    <label for="detail-description">LOGGED COMPLAINT DESCRIPTION</label>
+                    <textarea id="detail-description" class="font-mono text-cyan" readonly></textarea>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- RIGHT COLUMN: TELEMETRY & ACTIONS -->
+            <div class="detail-column flex-column">
+              <!-- Gravity Telemetry Panel -->
+              <div class="panel panel-glass telemetry-panel">
+                <div class="panel-header">
+                  <div class="header-left">
+                    <i data-lucide="pulse" class="text-cyan animate-pulse"></i>
+                    <h3>GRAVITY TELEMETRY MONITOR</h3>
+                  </div>
+                  <div class="header-right font-mono" id="telemetry-readout">
+                    G-LEVEL: <span id="telemetry-g-value" class="text-amber">-0.42g</span>
+                  </div>
+                </div>
+                <div class="panel-body canvas-container">
+                  <canvas id="telemetry-canvas"></canvas>
+                  <div class="oscilloscope-grid"></div>
+                  <div class="scanner-sweep"></div>
+                </div>
+                <div class="panel-footer font-mono text-xs text-dimmed flex justify-between">
+                  <span>FREQ: <span id="telemetry-freq">12.5 Hz</span></span>
+                  <span>HARMONICS: <span id="telemetry-harmonics">STRETCHED [CLASS 2]</span></span>
+                </div>
+              </div>
+              <!-- Action Controls Panel -->
+              <div class="panel panel-glass">
+                <div class="panel-header">
+                  <i data-lucide="wrench" class="text-cyan"></i>
+                  <h3>MITIGATION ACTIONS</h3>
+                </div>
+                <div class="panel-body action-panel-body">
+                  <div class="action-row">
+                    <div class="action-info">
+                      <span class="action-title">STABILIZER FIELD GENERATOR</span>
+                      <span class="action-desc">Toggle gravitational dampeners to force 1.0g equilibrium.</span>
+                    </div>
+                    <div class="toggle-container">
+                      <span class="toggle-label font-mono" id="status-toggle-text">UNSOLVED</span>
+                      <label class="switch">
+                        <input type="checkbox" id="status-toggle">
+                        <span class="slider round"></span>
+                      </label>
+                    </div>
+                  </div>
+                  <div class="action-row btn-container">
+                    <button id="btn-deploy-team" class="btn btn-secondary font-mono w-full">
+                      <i data-lucide="users"></i>
+                      <span>DEPLOY STABILIZER TEAM</span>
+                    </button>
+                  </div>
+                  <div class="action-terminal-box">
+                    <div class="terminal-header font-mono">
+                      <span>MITIGATION_LOG_SHELL</span>
+                      <span class="pulsing-green-text">ONLINE</span>
+                    </div>
+                    <div class="terminal-body font-mono" id="action-terminal">
+                      <!-- Simulated actions log -->
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <!-- Script JS -->
+  <script src="app.js"></script>
+</body>
+</html>
